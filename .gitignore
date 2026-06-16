@@ -1,0 +1,6 @@
+# Exclude draft assets directory
+draft/
+
+# Operating System Files
+.DS_Store
+Thumbs.db

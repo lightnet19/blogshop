@@ -1,0 +1,1363 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'/>
+    <title><data:blog.pageTitle/></title>
+    
+    <!-- Open Graph Meta Tags for premium social sharing -->
+    <meta expr:content='data:blog.pageName' property='og:title'/>
+    <b:if cond='data:blog.pageType == &quot;item&quot;'>
+        <meta content='product' property='og:type'/>
+        <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+        <b:if cond='data:blog.postImageThumbnailUrl'>
+            <meta expr:content='data:blog.postImageThumbnailUrl' property='og:image'/>
+        </b:if>
+    <b:else/>
+        <meta content='website' property='og:type'/>
+        <meta expr:content='data:blog.homepageUrl' property='og:url'/>
+    </b:if>
+    <meta expr:content='data:blog.title' property='og:site_name'/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    
+    <b:skin><![CDATA[
+/*---------------------------------------------------------
+  1. CSS Variables & Reset
+---------------------------------------------------------*/
+:root {
+  /* Colors */
+  --color-primary: #111827;
+  --color-primary-light: #fafafa;
+  --color-secondary: #059669;
+  --color-accent: #059669;
+  --color-danger: #ba1a1a;
+  --color-bg: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-border: #E5E7EB;
+  --color-text: #111827;
+  --color-text-muted: #6B7280;
+
+  /* Typography */
+  --font-family-headline: 'Barlow Condensed', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+  --font-family: var(--font-family-body);
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation (Flat Clean Look, No Shadows) */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Hide blogger elements that are not needed */
+.product-metadata { display: none; }
+#navbar-iframe { display: none !important; }
+
+/*---------------------------------------------------------
+  2. Layout & Header
+---------------------------------------------------------*/
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-title {
+  color: var(--color-primary);
+  font-family: var(--font-family-headline);
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.cart-icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.cart-icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-muted);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--color-danger);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+/*---------------------------------------------------------
+  3. Main Grid
+---------------------------------------------------------*/
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+@media (min-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/*---------------------------------------------------------
+  4. Product List (Blog Posts)
+---------------------------------------------------------*/
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 16px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-title {
+  font-family: var(--font-family-headline);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price-wrapper {
+  margin-bottom: 12px;
+  flex-grow: 1;
+}
+
+.product-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.btn-add-cart {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-add-cart:hover { background-color: #374151; }
+.btn-add-cart:active { transform: scale(0.97); }
+
+/*---------------------------------------------------------
+  5. Sidebar / Shopping Cart
+---------------------------------------------------------*/
+.sidebar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  height: fit-content;
+  position: sticky;
+  top: 88px;
+}
+
+.sidebar h3 {
+  font-family: var(--font-family-headline);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.cart-item-info { flex-grow: 1; }
+.cart-item-title { font-weight: 600; font-size: 14px; }
+.cart-item-price { color: var(--color-text-muted); font-size: 12px; }
+
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-right: 12px;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.qty-val {
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+.cart-summary {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.summary-total {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-primary);
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+}
+
+.form-group { margin-bottom: 12px; }
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--color-secondary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-checkout:hover { background-color: #047857; }
+.btn-checkout:active { transform: scale(0.97); }
+
+/* Modal Drawer for Mobile */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out;
+    border-top: 1px solid var(--color-border);
+  }
+  .sidebar.open {
+    transform: translateY(0);
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 90;
+    display: none;
+  }
+  .sidebar-backdrop.open { display: block; }
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 200;
+}
+.toast {
+  background: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  border-left: 4px solid var(--color-primary);
+  border-right: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  animation: slideIn 0.3s ease-out forwards;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/*---------------------------------------------------------
+  6. Product Detail Layout (v1.2.0)
+---------------------------------------------------------*/
+.product-detail-layout {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .product-detail-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+.detail-image-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+}
+.detail-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+}
+.detail-info {
+  display: flex;
+  flex-direction: column;
+}
+.detail-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family-headline);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.detail-breadcrumb:hover {
+  color: var(--color-primary);
+}
+.detail-title {
+  font-family: var(--font-family-headline);
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+.detail-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+.detail-meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.detail-description {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-top: 24px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+}
+.variant-select-group {
+  margin-bottom: 16px;
+}
+.variant-select-group label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+/*---------------------------------------------------------
+  7. Category Filter (v1.2.0)
+---------------------------------------------------------*/
+.category-filter-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  scrollbar-width: none;
+}
+.category-filter-container::-webkit-scrollbar {
+  display: none;
+}
+.filter-pill {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  font-family: var(--font-family-headline);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  color: var(--color-text-muted);
+}
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+.filter-pill.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/*---------------------------------------------------------
+  8. Sticky Mobile Checkout & Empty State (v1.2.0)
+---------------------------------------------------------*/
+@media (max-width: 1023px) {
+  .checkout-actions {
+    position: sticky;
+    bottom: -24px;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    padding: 16px 0 0 0;
+    border-top: 1px solid var(--color-border);
+    margin-top: 16px;
+    z-index: 10;
+  }
+}
+.empty-cart-state {
+  text-align: center;
+  padding: 40px 16px;
+}
+.empty-cart-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.empty-cart-title {
+  font-family: var(--font-family-headline);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+.empty-cart-text {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+    ]]></b:skin>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <h1 class="site-title"><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
+            <div class="cart-icon-wrapper" onclick="toggleCart()">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-grid">
+        
+        <!-- Posts / Products -->
+        <div class="main-content">
+            <b:section id='main' showaddelement='yes'>
+                <b:widget id='Blog1' locked='false' title='Blog Posts' type='Blog'>
+                    <b:includable id='main'>
+                        <b:if cond='data:blog.pageType == &quot;item&quot;'>
+                            <!-- Detail Produk (v1.2.0) -->
+                            <b:loop values='data:posts' var='post'>
+                                <div class="product-detail-layout" expr:data-id='data:post.id'>
+                                    <div class="detail-breadcrumb" expr:onclick='&quot;window.location.href=\&quot;&quot; + data:blog.homepageUrl + &quot;\&quot;&quot;'>
+                                        ← Kembali ke Katalog
+                                    </div>
+                                    <div class="product-detail-grid">
+                                        <div class="detail-image-wrapper">
+                                            <b:if cond='data:post.thumbnailUrl'>
+                                                <img expr:src='data:post.thumbnailUrl' class='detail-image' alt='Product Image'/>
+                                            </b:if>
+                                        </div>
+                                        <div class="detail-info">
+                                            <h2 class="detail-title"><data:post.title/></h2>
+                                            <div class="detail-price" expr:id='&quot;price-render-&quot; + data:post.id'>Rp -</div>
+                                            <div class="detail-meta">
+                                                Berat: <span expr:id='&quot;weight-render-&quot; + data:post.id'>-</span>
+                                            </div>
+                                            
+                                            <!-- Variasi Dropdowns (v1.2.0) -->
+                                            <div class="detail-variants" expr:id='&quot;variants-render-&quot; + data:post.id'></div>
+                                            
+                                            <div style="display:none;" expr:id='&quot;raw-post-&quot; + data:post.id'><data:post.body/></div>
+                                            
+                                            <button class="btn-add-cart" expr:onclick='&quot;addToCart(\&quot;&quot; + data:post.id + &quot;\&quot;, \&quot;&quot; + data:post.title + &quot;\&quot;)&quot;' style="margin-top: 12px; padding: 16px;">
+                                                + Tambah Keranjang
+                                            </button>
+                                            
+                                            <div class="detail-description">
+                                                <data:post.body/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <script>
+                                        (function() {
+                                            const rawEl = document.getElementById('raw-post-<data:post.id/>');
+                                            const priceRender = document.getElementById('price-render-<data:post.id/>');
+                                            const weightRender = document.getElementById('weight-render-<data:post.id/>');
+                                            const variantsRender = document.getElementById('variants-render-<data:post.id/>');
+                                            
+                                            const parser = new DOMParser();
+                                            const doc = parser.parseFromString(rawEl.innerHTML, 'text/html');
+                                            
+                                            const priceNode = doc.querySelector('.p-price');
+                                            if(priceNode) {
+                                                priceRender.innerText = priceNode.innerText;
+                                                rawEl.setAttribute('data-price', priceNode.getAttribute('data-value'));
+                                                
+                                                const weightNode = doc.querySelector('.p-weight');
+                                                if(weightNode) {
+                                                    weightRender.innerText = weightNode.innerText;
+                                                    rawEl.setAttribute('data-weight', weightNode.getAttribute('data-value'));
+                                                }
+                                            }
+                                            
+                                            // Parse variants (v1.2.0)
+                                            const variantNode = doc.querySelector('.p-variants');
+                                            if(variantNode) {
+                                                const variants = {};
+                                                for (let i = 0; i &lt; variantNode.attributes.length; i++) {
+                                                    const attr = variantNode.attributes[i];
+                                                    if (attr.name.startsWith('data-')) {
+                                                        const variantName = attr.name.substring(5);
+                                                        const variantValues = attr.value.split(',').map(v =&gt; v.trim());
+                                                        variants[variantName] = variantValues;
+                                                    }
+                                                }
+                                                rawEl.setAttribute('data-variants', JSON.stringify(variants));
+                                                
+                                                // Render variants UI
+                                                let html = '';
+                                                for (const [name, values] of Object.entries(variants)) {
+                                                    const humanName = name.charAt(0).toUpperCase() + name.slice(1);
+                                                    html += `
+                                                        <div class="variant-select-group">
+                                                            <label>PILIH ${humanName}:</label>
+                                                            <select class="form-control variant-select" data-variant-name="${name}" required="required">
+                                                                <option value="">-- PILIH ${humanName} --</option>
+                                                                ${values.map(val =&gt; `<option value="${val}">${val}</option>`).join('')}
+                                                            </select>
+                                                        </div>
+                                                    `;
+                                                }
+                                                variantsRender.innerHTML = html;
+                                            }
+                                        })();
+                                    </script>
+                                </div>
+                            </b:loop>
+                        <b:else/>
+                            <!-- Navigasi Filter Kategori (v1.2.0) -->
+                            <div class="category-filter-container" id="category-filter-nav" style="display:none;"></div>
+                            
+                            <!-- Catalog Grid -->
+                            <div class="product-grid">
+                                <b:loop values='data:posts' var='post'>
+                                    <article class="product-card" expr:data-id='data:post.id'>
+                                        <!-- Store labels silently inside the card (v1.2.0) -->
+                                        <div style="display:none;" class="product-labels-data">
+                                            <b:loop values='data:post.labels' var='label'>
+                                                <span class="label-item"><data:label.name/></span>
+                                            </b:loop>
+                                        </div>
+                                        
+                                        <b:if cond='data:post.thumbnailUrl'>
+                                            <img expr:src='data:post.thumbnailUrl' class='product-image' alt='Product Image' expr:onclick='&quot;window.location.href=\&quot;&quot; + data:post.url + &quot;\&quot;&quot;' style="cursor:pointer;"/>
+                                        </b:if>
+                                        <div class="product-info">
+                                            <h2 class="product-title"><a expr:href='data:post.url'><data:post.title/></a></h2>
+                                            <div class="product-price-wrapper">
+                                                <div class="product-price" expr:id='&quot;price-render-&quot; + data:post.id'></div>
+                                            </div>
+                                            
+                                            <!-- Hidden data body -->
+                                            <div style="display:none;" expr:id='&quot;raw-post-&quot; + data:post.id'><data:post.body/></div>
+                                            
+                                            <button class="btn-add-cart" expr:onclick='&quot;addToCart(\&quot;&quot; + data:post.id + &quot;\&quot;, \&quot;&quot; + data:post.title + &quot;\&quot;)&quot;'>
+                                                + Tambah Keranjang
+                                            </button>
+                                            
+                                            <!-- Extractor script per post -->
+                                            <script>
+                                                (function() {
+                                                    const rawEl = document.getElementById('raw-post-<data:post.id/>');
+                                                    const priceRender = document.getElementById('price-render-<data:post.id/>');
+                                                    const parser = new DOMParser();
+                                                    const doc = parser.parseFromString(rawEl.innerHTML, 'text/html');
+                                                    
+                                                    const priceNode = doc.querySelector('.p-price');
+                                                    if(priceNode) {
+                                                        priceRender.innerText = priceNode.innerText;
+                                                        rawEl.setAttribute('data-price', priceNode.getAttribute('data-value'));
+                                                        
+                                                        const weightNode = doc.querySelector('.p-weight');
+                                                        if(weightNode) {
+                                                            rawEl.setAttribute('data-weight', weightNode.getAttribute('data-value'));
+                                                        }
+                                                    }
+                                                    
+                                                    // Parse variants silently (v1.2.0)
+                                                    const variantNode = doc.querySelector('.p-variants');
+                                                    if(variantNode) {
+                                                        const variants = {};
+                                                        for (let i = 0; i &lt; variantNode.attributes.length; i++) {
+                                                            const attr = variantNode.attributes[i];
+                                                            if (attr.name.startsWith('data-')) {
+                                                                const variantName = attr.name.substring(5);
+                                                                const variantValues = attr.value.split(',').map(v =&gt; v.trim());
+                                                                variants[variantName] = variantValues;
+                                                            }
+                                                        }
+                                                        rawEl.setAttribute('data-variants', JSON.stringify(variants));
+                                                    }
+                                                })();
+                                            </script>
+                                        </div>
+                                    </article>
+                                </b:loop>
+                            </div>
+                        </b:if>
+                    </b:includable>
+                </b:widget>
+            </b:section>
+        </div>
+
+        <!-- Sidebar / Cart -->
+        <div class="sidebar-backdrop" onclick="toggleCart()"></div>
+        <aside class="sidebar" id="cart-sidebar">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 style="margin:0; border:none; padding:0;">Keranjang Belanja</h3>
+                <button onclick="toggleCart()" style="display:none; background:none; border:none; font-size: 20px; cursor:pointer;" id="close-cart-btn">✕</button>
+            </div>
+            
+            <div id="cart-items">
+                <!-- Items injected by JS -->
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal:</span> <span id="subtotal-val">Rp 0</span></div>
+                <div class="summary-row"><span>Berat:</span> <span id="weight-val">0 g</span></div>
+                <div class="summary-row" style="color: var(--color-primary);"><span>Ongkir:</span> <span id="shipping-val">Rp 0</span></div>
+                <div class="summary-row summary-total"><span>Total Bayar:</span> <span id="total-val">Rp 0</span></div>
+            </div>
+
+            <form id="checkout-form" onsubmit="processCheckout(event)">
+                <div class="form-group">
+                    <input type="text" id="cust-name" class="form-control" placeholder="Nama Lengkap" required="required"/>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="cust-phone" class="form-control" placeholder="No. WhatsApp" required="required"/>
+                </div>
+                <div class="form-group">
+                    <select id="select-province" class="form-control" onchange="loadCities()" required="required">
+                        <option value="">Pilih Provinsi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="select-city" class="form-control" onchange="loadCost()" required="required">
+                        <option value="">Pilih Kota/Kabupaten</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="select-courier" class="form-control" onchange="loadCost()" required="required">
+                        <option value="">Pilih Kurir</option>
+                        <option value="jne">JNE</option>
+                        <option value="jnt">J&amp;T</option>
+                        <option value="sicepat">SiCepat</option>
+                        <option value="pos">Pos Indonesia</option>
+                    </select>
+                </div>
+                <div class="form-group" id="shipping-services-group" style="display:none;">
+                    <select id="select-service" class="form-control" onchange="updateTotal()" required="required">
+                        <!-- Filled by API -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="cust-address" class="form-control" placeholder="Alamat Lengkap (Jalan, RT/RW, dll)" rows="3" required="required"></textarea>
+                </div>
+                
+                <div class="checkout-actions">
+                    <button type="submit" class="btn-checkout" id="btn-checkout">📱 PESAN VIA WHATSAPP</button>
+                </div>
+            </form>
+        </aside>
+
+    </div>
+    
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Logic -->
+    <script>
+    // Konfigurasi
+    const GAS_URL = "YOUR_DEPLOYED_GAS_WEB_APP_URL";
+    const WA_NUMBER = "628123456789"; 
+    
+    // Cek ketersediaan localStorage
+    function isLocalStorageAvailable() {
+        try {
+            const test = '__test_localstorage__';
+            localStorage.setItem(test, test);
+            localStorage.removeItem(test);
+            return true;
+        } catch(e) {
+            return false;
+        }
+    }
+    
+    // Sanitasi HTML sederhana untuk mencegah XSS
+    function sanitizeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+    
+    let cart = [];
+    if (isLocalStorageAvailable()) {
+        cart = JSON.parse(localStorage.getItem('blogCart')) || [];
+    }
+    
+    let shippingCosts = [];
+    let currentShippingFee = 0;
+
+    // Format Rupiah
+    const formatRp = (angka) => {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    };
+
+    // UI Toast
+    function showToast(msg) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = '✅ ' + msg;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // Toggle Cart Drawer (Mobile)
+    function toggleCart() {
+        if(window.innerWidth >= 1024) return;
+        const sidebar = document.getElementById('cart-sidebar');
+        const backdrop = document.querySelector('.sidebar-backdrop');
+        const isClosed = sidebar.style.transform === 'translateY(100%)' || sidebar.style.transform === '';
+        
+        sidebar.style.transform = isClosed ? 'translateY(0)' : 'translateY(100%)';
+        backdrop.classList.toggle('open', isClosed);
+        
+        const closeBtn = document.getElementById('close-cart-btn');
+        if (closeBtn) closeBtn.style.display = 'block';
+    }
+
+    function closeCartDrawer() {
+        if(window.innerWidth >= 1024) return;
+        const sidebar = document.getElementById('cart-sidebar');
+        const backdrop = document.querySelector('.sidebar-backdrop');
+        if (sidebar) sidebar.style.transform = 'translateY(100%)';
+        if (backdrop) backdrop.classList.remove('open');
+    }
+
+    // Add to Cart (v1.2.0 - Supports Variants)
+    function addToCart(id, title) {
+        const rawEl = document.getElementById('raw-post-' + id);
+        if (!rawEl) return;
+        
+        const price = parseInt(rawEl.getAttribute('data-price')) || 0;
+        const weight = parseInt(rawEl.getAttribute('data-weight')) || 1000;
+        const variantsStr = rawEl.getAttribute('data-variants');
+        
+        if (price === 0) {
+            alert("Harga produk tidak valid."); return;
+        }
+
+        let variants = null;
+        try {
+            if (variantsStr) variants = JSON.parse(variantsStr);
+        } catch(e) {}
+
+        // Redirection check for grid-card to detail-page when variants exist
+        if (variants && Object.keys(variants).length > 0 && !document.querySelector('.product-detail-layout')) {
+            showToast("ℹ️ Silakan pilih variasi produk di halaman detail.");
+            window.location.href = rawEl.getAttribute('data-url') || window.location.pathname + '?p=' + id;
+            return;
+        }
+
+        // Collect selected variants
+        const selectedVariants = {};
+        if (variants && Object.keys(variants).length > 0) {
+            const selects = document.querySelectorAll('.variant-select');
+            let allSelected = true;
+            selects.forEach(select => {
+                const varName = select.getAttribute('data-variant-name');
+                if (!select.value) {
+                    allSelected = false;
+                    showToast("⚠️ Silakan pilih " + varName.toUpperCase() + " terlebih dahulu.");
+                    select.focus();
+                } else {
+                    selectedVariants[varName] = select.value;
+                }
+            });
+            if (!allSelected) return;
+        }
+
+        // Generate a unique item key based on selected variants
+        const variantKeys = Object.entries(selectedVariants).map(([k, v]) => `${k}:${v}`).join('|');
+        const cartKey = variantKeys ? `${id}[${variantKeys}]` : id;
+
+        const existingItem = cart.find(item => item.cartKey === cartKey);
+        if (existingItem) {
+            existingItem.qty += 1;
+        } else {
+            cart.push({ 
+                cartKey, 
+                id, 
+                title, 
+                price, 
+                weight, 
+                qty: 1, 
+                selectedVariants 
+            });
+        }
+        
+        saveCart();
+        renderCart();
+        showToast(sanitizeHTML(title) + " ditambahkan!");
+    }
+
+    // Update Qty (v1.2.0 - Supports variant cart keys)
+    function updateQty(cartKey, delta) {
+        const item = cart.find(i => i.cartKey === cartKey);
+        if(!item) return;
+        
+        item.qty += delta;
+        if(item.qty <= 0) {
+            cart = cart.filter(i => i.cartKey !== cartKey);
+        }
+        saveCart();
+        renderCart();
+        loadCost();
+    }
+
+    // Save & Render (v1.2.0 - Supports Empty Cart states)
+    function saveCart() {
+        if (isLocalStorageAvailable()) {
+            localStorage.setItem('blogCart', JSON.stringify(cart));
+        }
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items');
+        const checkoutForm = document.getElementById('checkout-form');
+        const cartSummary = document.querySelector('.cart-summary');
+        
+        if (!container) return;
+        
+        let subtotal = 0;
+        let totalWeight = 0;
+        let count = 0;
+        
+        container.innerHTML = '';
+        
+        if(cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart-state">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h4 class="empty-cart-title">Keranjang Kosong</h4>
+                    <p class="empty-cart-text">Jelajahi produk kami dan temukan apa yang Anda suka!</p>
+                    <button type="button" class="btn-add-cart" onclick="closeCartDrawer()" style="max-width:200px; margin:0 auto; display:block;">Jelajahi Produk</button>
+                </div>
+            `;
+            if (checkoutForm) checkoutForm.style.display = 'none';
+            if (cartSummary) cartSummary.style.display = 'none';
+            currentShippingFee = 0;
+        } else {
+            if (checkoutForm) checkoutForm.style.display = 'block';
+            if (cartSummary) cartSummary.style.display = 'block';
+            
+            cart.forEach(item => {
+                subtotal += (item.price * item.qty);
+                totalWeight += (item.weight * item.qty);
+                count += item.qty;
+                
+                // Construct variant label
+                let variantLabel = '';
+                if (item.selectedVariants && Object.keys(item.selectedVariants).length > 0) {
+                    variantLabel = `<div style="font-size:11px; color:var(--color-text-muted); text-transform:uppercase; margin-top:2px;">
+                        ${Object.entries(item.selectedVariants).map(([k, v]) => `${k}: ${v}`).join(' | ')}
+                    </div>`;
+                }
+                
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${sanitizeHTML(item.title)}</div>
+                            ${variantLabel}
+                            <div class="cart-item-price">${formatRp(item.price)}</div>
+                        </div>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn" onclick="updateQty('${item.cartKey}', -1)">-</button>
+                            <span class="qty-val">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateQty('${item.cartKey}', 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        const cartCountEl = document.getElementById('cart-count');
+        const subtotalValEl = document.getElementById('subtotal-val');
+        const weightValEl = document.getElementById('weight-val');
+        
+        if (cartCountEl) cartCountEl.innerText = count;
+        if (subtotalValEl) {
+            subtotalValEl.innerText = formatRp(subtotal);
+            subtotalValEl.setAttribute('data-val', subtotal);
+        }
+        if (weightValEl) {
+            weightValEl.innerText = totalWeight + " g";
+            weightValEl.setAttribute('data-val', totalWeight);
+        }
+        
+        // Validasi Berat Maksimal (30 kg)
+        const checkoutBtn = document.getElementById('btn-checkout');
+        let warningEl = document.getElementById('weight-warning');
+        if (warningEl) {
+            warningEl.remove();
+        }
+        
+        if (totalWeight > 30000) {
+            if (checkoutBtn) {
+                checkoutBtn.disabled = true;
+                checkoutBtn.style.opacity = '0.5';
+                checkoutBtn.style.cursor = 'not-allowed';
+            }
+            warningEl = document.createElement('div');
+            warningEl.id = 'weight-warning';
+            warningEl.style.color = 'var(--color-danger)';
+            warningEl.style.fontSize = '12px';
+            warningEl.style.marginTop = '8px';
+            warningEl.style.fontWeight = 'bold';
+            warningEl.style.textAlign = 'center';
+            warningEl.innerText = '⚠️ Berat melebihi batas (maks. 30 kg). Harap kurangi belanjaan Anda.';
+            if (cartSummary) {
+                cartSummary.appendChild(warningEl);
+            }
+        } else {
+            if (checkoutBtn) {
+                checkoutBtn.disabled = false;
+                checkoutBtn.style.opacity = '1';
+                checkoutBtn.style.cursor = 'pointer';
+            }
+        }
+        
+        updateTotal();
+    }
+
+    function updateTotal() {
+        const subtotalValEl = document.getElementById('subtotal-val');
+        const subtotal = subtotalValEl ? (parseInt(subtotalValEl.getAttribute('data-val')) || 0) : 0;
+        const serviceSelect = document.getElementById('select-service');
+        
+        if(serviceSelect && serviceSelect.value) {
+            currentShippingFee = parseInt(serviceSelect.value) || 0;
+        }
+        
+        const shippingValEl = document.getElementById('shipping-val');
+        const totalValEl = document.getElementById('total-val');
+        
+        if (shippingValEl) shippingValEl.innerText = formatRp(currentShippingFee);
+        if (totalValEl) totalValEl.innerText = formatRp(subtotal + currentShippingFee);
+    }
+
+    // --- Category Filter Logic (v1.2.0) ---
+    function renderCategoryFilters() {
+        const filterNav = document.getElementById('category-filter-nav');
+        if (!filterNav) return;
+        
+        const cards = document.querySelectorAll('.product-card');
+        const uniqueLabels = new Set();
+        
+        cards.forEach(card => {
+            const labelItems = card.querySelectorAll('.label-item');
+            const labels = [];
+            labelItems.forEach(item => {
+                const name = item.textContent.trim();
+                if (name) {
+                    uniqueLabels.add(name);
+                    labels.push(name);
+                }
+            });
+            card.setAttribute('data-labels-list', labels.join(','));
+        });
+        
+        if (uniqueLabels.size === 0) {
+            filterNav.style.display = 'none';
+            return;
+        }
+        
+        filterNav.style.display = 'flex';
+        let pillsHtml = `<button type="button" class="filter-pill active" data-category="" onclick="filterCategory('')">Semua</button>`;
+        uniqueLabels.forEach(lbl => {
+            pillsHtml += `<button type="button" class="filter-pill" data-category="${sanitizeHTML(lbl)}" onclick="filterCategory('${sanitizeHTML(lbl)}')">${sanitizeHTML(lbl)}</button>`;
+        });
+        filterNav.innerHTML = pillsHtml;
+    }
+
+    function filterCategory(category) {
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            if (!category) {
+                card.style.display = 'flex';
+                return;
+            }
+            
+            const labelsList = card.getAttribute('data-labels-list') || '';
+            const labelsArray = labelsList.split(',').map(l => l.trim().toLowerCase());
+            if (labelsArray.includes(category.toLowerCase())) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        const pills = document.querySelectorAll('.filter-pill');
+        pills.forEach(pill => {
+            if (pill.getAttribute('data-category') === category) {
+                pill.classList.add('active');
+            } else {
+                pill.classList.remove('active');
+            }
+        });
+    }
+
+    // --- Dynamic JSON-LD Structured Data Schema (v1.2.0) ---
+    function generateProductSchema() {
+        const detailContainer = document.querySelector('.product-detail-layout');
+        if (!detailContainer) return;
+        
+        const titleEl = detailContainer.querySelector('.detail-title');
+        const priceEl = detailContainer.querySelector('[data-price]');
+        const imageEl = detailContainer.querySelector('.detail-image');
+        const descEl = detailContainer.querySelector('.detail-description');
+        
+        if (!titleEl) return;
+        
+        const title = titleEl.textContent.trim();
+        const price = priceEl ? (parseInt(priceEl.getAttribute('data-price')) || 0) : 0;
+        const imageUrl = imageEl ? imageEl.src : window.location.href;
+        const description = descEl ? descEl.textContent.trim().substring(0, 160) : title;
+        
+        const schema = {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": title,
+            "image": [imageUrl],
+            "description": description,
+            "offers": {
+                "@type": "Offer",
+                "url": window.location.href,
+                "priceCurrency": "IDR",
+                "price": price,
+                "availability": "https://schema.org/InStock"
+            }
+        };
+        
+        let scriptTag = document.getElementById('jsonld-product-schema');
+        if (!scriptTag) {
+            scriptTag = document.createElement('script');
+            scriptTag.id = 'jsonld-product-schema';
+            scriptTag.type = 'application/ld+json';
+            document.head.appendChild(scriptTag);
+        }
+        scriptTag.textContent = JSON.stringify(schema, null, 2);
+    }
+
+    // --- API Ongkir Integration ---
+    
+    // 1. Load Provinsi on startup
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isLocalStorageAvailable()) {
+            showToast("⚠️ Browser tidak mendukung penyimpanan lokal. Keranjang Anda tidak akan tersimpan.");
+        }
+        renderCart();
+        renderCategoryFilters();
+        generateProductSchema();
+        if(GAS_URL !== "YOUR_DEPLOYED_GAS_WEB_APP_URL" && GAS_URL !== "MOCK") {
+            loadProvinces();
+        }
+    });
+
+    async function loadProvinces() {
+        try {
+            const res = await fetch(`${GAS_URL}?action=getProvinces`);
+            const json = await res.json();
+            if(json.status === "success") {
+                const select = document.getElementById('select-province');
+                select.innerHTML = '<option value="">Pilih Provinsi</option>';
+                json.data.forEach(p => {
+                    select.innerHTML += `<option value="${p.id}">${sanitizeHTML(p.name)}</option>`;
+                });
+            }
+        } catch(e) { console.error("Error loading provinces", e); }
+    }
+
+    async function loadCities() {
+        const provId = document.getElementById('select-province').value;
+        const selectCity = document.getElementById('select-city');
+        selectCity.innerHTML = '<option value="">Loading...</option>';
+        
+        if(!provId) {
+            selectCity.innerHTML = '<option value="">Pilih Kota/Kabupaten</option>';
+            return;
+        }
+        
+        try {
+            const res = await fetch(`${GAS_URL}?action=getCities&provinceId=${provId}`);
+            const json = await res.json();
+            if(json.status === "success") {
+                selectCity.innerHTML = '<option value="">Pilih Kota/Kabupaten</option>';
+                json.data.forEach(c => {
+                    selectCity.innerHTML += `<option value="${c.id}">${sanitizeHTML(c.name)}</option>`;
+                });
+            }
+        } catch(e) { console.error("Error loading cities", e); }
+        loadCost();
+    }
+
+    async function loadCost() {
+        const cityId = document.getElementById('select-city').value;
+        const courier = document.getElementById('select-courier').value;
+        const weightValEl = document.getElementById('weight-val');
+        let weight = weightValEl ? (parseInt(weightValEl.getAttribute('data-val')) || 0) : 0;
+        
+        // Min weight normalization
+        if (weight > 0 && weight < 100) {
+            weight = 100;
+        }
+        
+        const serviceGroup = document.getElementById('shipping-services-group');
+        const serviceSelect = document.getElementById('select-service');
+        
+        if(!cityId || !courier || !weight || weight > 30000 || cart.length === 0) {
+            if (serviceGroup) serviceGroup.style.display = 'none';
+            currentShippingFee = 0;
+            updateTotal();
+            return;
+        }
+        
+        if (serviceSelect) serviceSelect.innerHTML = '<option value="">Loading harga...</option>';
+        if (serviceGroup) serviceGroup.style.display = 'block';
+        
+        try {
+            const res = await fetch(`${GAS_URL}?action=getCost&destination=${cityId}&weight=${weight}&courier=${courier}`);
+            const json = await res.json();
+            
+            if(json.status === "success" && json.data.length > 0) {
+                serviceSelect.innerHTML = '<option value="">Pilih Layanan Kurir</option>';
+                json.data.forEach(service => {
+                    serviceSelect.innerHTML += `<option value="${service.cost}">${sanitizeHTML(service.service)} - ${formatRp(service.cost)} (${sanitizeHTML(service.etd)})</option>`;
+                });
+            } else {
+                serviceSelect.innerHTML = '<option value="">Layanan tidak tersedia</option>';
+                currentShippingFee = 0;
+            }
+        } catch(e) { 
+            console.error("Error loading cost", e); 
+            if (serviceSelect) serviceSelect.innerHTML = '<option value="">Gagal memuat ongkir</option>';
+        }
+        updateTotal();
+    }
+
+    // --- Checkout Process ---
+    function processCheckout(e) {
+        e.preventDefault();
+        
+        if(cart.length === 0) {
+            alert("Keranjang Anda kosong!");
+            return;
+        }
+        
+        const weightValEl = document.getElementById('weight-val');
+        const totalWeight = weightValEl ? (parseInt(weightValEl.getAttribute('data-val')) || 0) : 0;
+        if(totalWeight > 30000) {
+            alert("Berat belanjaan Anda melebihi batas maksimum 30 kg!");
+            return;
+        }
+        
+        const name = document.getElementById('cust-name').value;
+        let phone = document.getElementById('cust-phone').value;
+        const address = document.getElementById('cust-address').value;
+        const serviceSelect = document.getElementById('select-service');
+        const courier = document.getElementById('select-courier').options[document.getElementById('select-courier').selectedIndex].text;
+        
+        if(!currentShippingFee || !serviceSelect.value) {
+            alert("Silakan pilih layanan kurir terlebih dahulu.");
+            return;
+        }
+
+        // Format phone number
+        phone = phone.replace(/[^0-9]/g, '');
+        if (phone.startsWith('0')) {
+            phone = '62' + phone.slice(1);
+        } else if (phone.startsWith('8')) {
+            phone = '62' + phone;
+        }
+        document.getElementById('cust-phone').value = phone;
+
+        const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text.split('-')[0].trim();
+        const total = document.getElementById('total-val').innerText;
+        
+        let text = `Halo, saya ingin memesan:\n\n`;
+        cart.forEach((item, idx) => {
+            let itemDesc = item.title;
+            if (item.selectedVariants && Object.keys(item.selectedVariants).length > 0) {
+                const variantsDesc = Object.entries(item.selectedVariants).map(([k, v]) => `${v}`).join(', ');
+                itemDesc += ` (${variantsDesc})`;
+            }
+            text += `${idx+1}. ${itemDesc}\n   ${item.qty} x ${formatRp(item.price)}\n`;
+        });
+        
+        text += `\n*Ongkos Kirim:* ${formatRp(currentShippingFee)} (${courier} ${serviceName})`;
+        text += `\n*TOTAL BAYAR:* ${total}\n\n`;
+        text += `*Data Pengiriman:*\nNama: ${name}\nNo WA: ${phone}\nAlamat: ${address}`;
+        
+        const encodedText = encodeURIComponent(text);
+        window.open(`https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodedText}`, '_blank');
+    }
+    </script>
+</body>
+</html>
